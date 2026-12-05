@@ -86,7 +86,7 @@ For observed outputs and the distinction between automated checks and visual qua
 
 In **Settings → Connection**, choose **Refresh models**, then select a model. **Vision** means oMLX reports image support; it is not an accuracy guarantee. **Capability not reported** means the server did not supply that information. Text-only models are hidden. Choose **Test image processing** to verify the selected connection with a sample image.
 
-Our December 2026 check with oMLX 0.8.5 found Qwen3-VL-8B faster for short notes and tables. Qwen3-VL-32B completed a dense capture that made 8B repeat until its output limit, but was slower. Neither is guaranteed to read every capture correctly. Qwen4 was installed but could not load because it required custom-code trust in oMLX; we have not verified its extraction quality. See [current test evidence](testing/OMLX-2026-12.md).
+Our December 2026 check with oMLX 0.8.5 found Qwen3-VL-8B faster for short notes and tables. Qwen3-VL-32B completed a dense capture that made 8B repeat until its output limit, but was slower. Neither is guaranteed to read every capture correctly. After enabling custom-code trust for its installed model in oMLX, Qwen4 passed the same note/table checks and completed the dense capture in about 9 seconds. It is a promising option on a Mac with enough memory, but made some errors in small technical identifiers. Only enable custom model code for sources you trust. See [current test evidence](testing/OMLX-2026-12.md).
 
 ## Choose another connection
 
