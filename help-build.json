@@ -1,22 +1,22 @@
 {
-  "sourceRef": "e2676a812aec6921b12868dad737c83bf9a4a0d7",
+  "sourceRef": "96007dce0c71f119f7fa1aefda46c76b91a6c4b1",
   "sources": {
-    "README.md": "2128c1626eb349f08c746f4d6edaceee38b64b034f279efb3b2ca59a6f2e2dde",
-    "docs/USER-GUIDE.md": "1ce4a7ed743ef4345fe8074ca42ce0c11ec83d56f8de4c5d60639383263845e0",
-    "docs/locales/es/README.md": "1fbbd956332a7fa4f39548822177db1d0ecaeebadf0614a7d183d0f5e1ed78aa",
-    "docs/locales/es/USER-GUIDE.md": "1099fa8a930855ff0b2e73936b5b1ec49641c82e4e80a76a6824ded7a36e616e",
-    "docs/locales/it/README.md": "8e1f9d7ee84023b28b7d9e4e2aaa80264b272d0178f19705d10cfe5db40a794d",
-    "docs/locales/it/USER-GUIDE.md": "afff1d6abcbcb29ca8422cf8e286106f4f59ef3a0be0390d0079a327e771c7ec",
-    "docs/locales/fr/README.md": "5a27688d7b7a4b80547be057c5fc881ceccd87e190d935ff1708a02f0791a97d",
-    "docs/locales/fr/USER-GUIDE.md": "eb8366523af0d17b8f8dd78fc24cd4f2dfcaf6078bf1c4f234ecf5936bf1cc2d",
-    "docs/locales/de/README.md": "2bb5c872248a642837bfe0ca57198fda65561364abc839a69cbc6618f99e2be2",
-    "docs/locales/de/USER-GUIDE.md": "2beb7a458df972cf531bec2e60e9e45a718ce5aa7790c0dc6f357dc63aab10f5",
+    "README.md": "118d7ce885859585650a4f136c0d990b2b638981ed6d2f3ed1f2e00cef13115e",
+    "docs/USER-GUIDE.md": "b800e6095ae28461d5144ae8aa857e93b8ae2d6d75f793010a3ee6c79586b620",
+    "docs/locales/es/README.md": "f12e3f6f617f01521cc0837e55e1ee4a62da3c8662436b3aa3cacf94dfcd0d0f",
+    "docs/locales/es/USER-GUIDE.md": "3b59d6f445768c80c56be09b704761b1a8073e0ba85b48c605e6f2ec1f90e799",
+    "docs/locales/it/README.md": "11343997d3d9101e16bc1807ce2bb3884325575b69389b4b5455bb89a91f9191",
+    "docs/locales/it/USER-GUIDE.md": "81857938d4926d9e7dd508b75c6265ae8b629e2446f30bec07f6ac3ad9a8e4de",
+    "docs/locales/fr/README.md": "e6fddc99f9dd22c1be0339a6ce7a1d5922cad7b62ab3a2bc7d15bd0f6a56120b",
+    "docs/locales/fr/USER-GUIDE.md": "163eff1c72e5d39ee05c8294b02bde983d010d798f24aae10446a772688b55e6",
+    "docs/locales/de/README.md": "fa46c637bd711d1b8eb448d80f93894395485745948f525ae7137bab99a5871a",
+    "docs/locales/de/USER-GUIDE.md": "2ee9e5d8059b1d9b16cee37fda544557fce44638ace740a9763fe133d321ce2d",
     "docs/app-icon.png": "d9ead922fe0528e4c49b89ea5fb039f8d0a6082e71708a6c90172c3225b06e70",
     "docs/images/capture-settings.png": "763ecc38876f8389a0b69725295723a97c575ba970cee98aa62ae7052d080e67",
     "docs/images/svg-tracing.png": "a619a183d48325be62e1615db3a98b9c801adaf49d8f8481ee4b9e6e43af217e",
     "docs/images/history.png": "03e6cdfb62065ac2ba3bb815ee1fca109d185586800e791a7fb456dab53f538f",
-    "docs/images/local-connection.png": "960585a321a793f5186d3439f51b353fe254f5484baeb808caa2609e928efe18",
-    "docs/images/result.png": "6cc4805d117dcf06c7cb46b772aed47303768f6ecdaa73a85ab0c4a16c8894c5"
+    "docs/images/local-connection.png": "6a8b60a7a56cfa578723fd2f6e89bcfd35f063061c4e2c0239ae9b8feddfce0d",
+    "docs/images/result.png": "3a0510cf2bdf22ab09e2196a08723da8765e1b3af774e35763b74e761e6d822c"
   },
   "draftWithoutDemo": false,
   "languages": [
@@ -30,7 +30,7 @@
     "assets/screenshots/capture-settings.png": "763ecc38876f8389a0b69725295723a97c575ba970cee98aa62ae7052d080e67",
     "assets/screenshots/svg-tracing.png": "a619a183d48325be62e1615db3a98b9c801adaf49d8f8481ee4b9e6e43af217e",
     "assets/screenshots/history.png": "03e6cdfb62065ac2ba3bb815ee1fca109d185586800e791a7fb456dab53f538f",
-    "assets/screenshots/local-connection.png": "960585a321a793f5186d3439f51b353fe254f5484baeb808caa2609e928efe18",
-    "assets/screenshots/result.png": "6cc4805d117dcf06c7cb46b772aed47303768f6ecdaa73a85ab0c4a16c8894c5"
+    "assets/screenshots/local-connection.png": "6a8b60a7a56cfa578723fd2f6e89bcfd35f063061c4e2c0239ae9b8feddfce0d",
+    "assets/screenshots/result.png": "3a0510cf2bdf22ab09e2196a08723da8765e1b3af774e35763b74e761e6d822c"
   }
 }
