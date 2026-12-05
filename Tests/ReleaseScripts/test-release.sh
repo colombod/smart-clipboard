@@ -34,7 +34,7 @@ case "$tool" in
             framework="$CASE_ROOT/bin-output/Sparkle.framework"
             mkdir -p "$framework/Versions/B/Resources" "$framework/Versions/B/XPCServices/Installer.xpc" "$framework/Versions/B/XPCServices/Downloader.xpc" "$framework/Versions/B/Updater.app"
             printf 'helper fixture\n' > "$framework/Versions/B/Autoupdate"
-            printf '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleShortVersionString</key><string>2.10.0</string></dict></plist>\n' > "$framework/Versions/B/Resources/Info.plist"
+            printf '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleShortVersionString</key><string>2.10.1</string></dict></plist>\n' > "$framework/Versions/B/Resources/Info.plist"
             ln -sf B "$framework/Versions/Current"
             ln -sf Versions/Current/Resources "$framework/Resources"
         else mkdir -p "$2"; fi

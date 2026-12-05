@@ -2,13 +2,13 @@
 
 **Réglez une fois. Capturez. Attendez Clip ✓. Collez.** L’app reste dans la barre des menus jusqu’à ce que vous souhaitiez l’ouvrir.
 
-Guide de la **[0.4 en préversion, build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. Les images montrent les vues actuelles en anglais avec des données d’exemple ; sélectionnez-les pour les agrandir.
+Guide de la **[0.4 en préversion, build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. Les images montrent les vues actuelles en anglais avec des données d’exemple ; sélectionnez-les pour les agrandir.
 
 Accès rapide : [IA locale](#configurer-omlx), [vectorisation](#vectoriser-une-image), [traduction](#langues-et-traduction) ou [dépannage](#si-la-capture-ne-fonctionne-pas).
 
 ## Installer et démarrer
 
-1. [Téléchargez le DMG signé](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg), ouvrez-le et glissez **Smart Clipboard** dans **Applications**.
+1. [Téléchargez le DMG signé](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg), ouvrez-le et glissez **Smart Clipboard** dans **Applications**.
 2. Éjectez le DMG, lancez l’app installée et repérez **Clip** dans la barre des menus. Aucune icône dans le Dock ni fenêtre à garder ouverte.
 3. Ouvrez **Clip → Réglages et état…**. Activez **Ouvrir à la session** dans Général pour retrouver l’app au démarrage du Mac.
 
@@ -199,3 +199,9 @@ macOS peut supprimer bannières et sons pendant le partage, la recopie ou l’en
 </details>
 
 [Signalez un problème](https://github.com/colombod/smart-clipboard/issues/new) en indiquant build, version de macOS, fournisseur/modèle et erreur du menu. Excluez clés et captures privées. Consultez aussi l’[état de l’accessibilité](../../ACCESSIBILITY.md) et les [limites de la préversion](../../releases/v0.4.0-preview.md).
+
+### Modèles locaux et messages d’erreur
+
+Depuis le build 16, **vision** indique la prise en charge des images déclarée par oMLX ; **capacité non indiquée** signifie que le serveur ne la précise pas. Les modèles de texte seul sont masqués. Sélectionnez un modèle et testez le traitement d’images. Qwen3-VL-8B est plus rapide pour les notes et tableaux courts ; 32B a terminé une capture dense qui provoquait des répétitions avec 8B, mais il est plus lent. Qwen4 n’a pas été vérifié car son chargement exigeait d’autoriser du code personnalisé dans oMLX.
+
+**Limite de sortie :** le modèle n’a pas terminé et le presse-papiers est inchangé. Essayez un cadrage plus serré ou un autre modèle. Pour du texte simple, ouvrez la capture depuis l’historique et utilisez l’extraction sur l’appareil. **HTTP 409 :** vérifiez l’erreur de chargement du modèle dans oMLX.

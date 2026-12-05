@@ -2,7 +2,6 @@
 "%1$@" = "%1$@";
 "%1$@  anywhere on your Mac" = "%1$@  desde cualquier app de tu Mac";
 "%1$@ (HTTP %2$@): %3$@" = "%1$@ (HTTP %2$@): %3$@";
-"%1$@ (image support unverified)" = "%1$@ (compatibilidad con imágenes sin verificar)";
 "%1$@ copied." = "%1$@ copiado.";
 "%1$@ copied. Ready to paste." = "%1$@ copiado. Listo para pegar.";
 "%1$@ did not return an HTTP response." = "%1$@ no devolvió una respuesta HTTP.";
@@ -228,7 +227,6 @@
 "Model (optional)" = "Modelo (opcional)";
 "Model list refreshed. Choose a model, then test image processing." = "Lista de modelos actualizada. Elige un modelo y prueba el procesamiento de imágenes.";
 "Model refresh cancelled." = "Actualización de modelos cancelada.";
-"Models known to accept only text are hidden. You can enter a model manually; a model list alone does not confirm image support." = "Se ocultan los modelos que solo admiten texto. Puedes introducir un modelo manualmente; aparecer en la lista no confirma su compatibilidad con imágenes.";
 "Move Smart Clipboard to Applications before enabling launch at login." = "Mueve Smart Clipboard a Aplicaciones antes de activar Abrir al iniciar sesión.";
 "Network requests are unavailable in the isolated accessibility audit." = "Las solicitudes de red no están disponibles en la auditoría de accesibilidad aislada.";
 "New API key" = "Nueva clave de API";
@@ -453,3 +451,17 @@
 "macOS shortcut" = "Función rápida de macOS";
 "oMLX did not finish the conversion. Try a smaller capture or another image-capable local model." = "oMLX no terminó la conversión. Prueba con una captura más pequeña u otro modelo local compatible con imágenes.";
 "oMLX returned a tool request or no usable conversion. The clipboard was not changed." = "oMLX devolvió una solicitud de herramienta o ninguna conversión utilizable. El portapapeles no ha cambiado.";
+
+"oMLX reached the output limit before finishing. Your clipboard was not changed. Try a smaller capture or choose another vision model in Settings → Connection." = "oMLX alcanzó el límite de salida antes de terminar. El portapapeles no se ha modificado. Prueba una captura más pequeña o elige otro modelo de visión en Ajustes → Conexión.";
+
+"The model could not load or is busy. Check the model’s status in your server app, then retry or choose another vision model." = "No se pudo cargar el modelo o está ocupado. Comprueba su estado en la aplicación del servidor y vuelve a intentarlo o elige otro modelo de visión.";
+
+"The selected model does not accept images. Choose a vision model in Settings → Connection. Your clipboard was not changed." = "El modelo seleccionado no acepta imágenes. Elige un modelo de visión en Ajustes → Conexión. El portapapeles no se ha modificado.";
+
+"%1$@ (vision)" = "%1$@ (visión)";
+
+"%1$@ (capability not reported)" = "%1$@ (capacidad no indicada)";
+
+"Vision means the server reports image support. Capability not reported means the server did not specify it. Text-only models are hidden. Test image processing to check that your selected model actually works." = "Visión significa que el servidor indica compatibilidad con imágenes. Capacidad no indicada significa que el servidor no la especifica. Los modelos de solo texto están ocultos. Prueba el procesamiento de imágenes para comprobar que el modelo seleccionado funciona.";
+
+"Server API key (optional)" = "Clave API del servidor (opcional)";

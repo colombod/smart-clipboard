@@ -46,6 +46,19 @@ struct LocalPerplexityAdapterTests {
         #expect(parts.last?["image_url"] as? String == "data:image/png;base64,AQID")
     }
 
+    @Test(arguments: ["Qwen3-VL-8B-Instruct-4bit", "mlx-community/Qwen3-VL-32B-Instruct-4bit"])
+    func qwenVisionUsesPublishedSamplingWhileKeepingGrammar(_ model: String) throws {
+        let request = try OMLXAdapter().request(profile: .init(provider: .omlx, model: model), png: png, key: "", format: .auto, instruction: "")
+        let body = try payload(request)
+        #expect(body["temperature"] as? Double == 0.7)
+        #expect(body["top_p"] as? Double == 0.8)
+        #expect(body["top_k"] as? Int == 20)
+        #expect(body["repetition_penalty"] as? Double == 1.0)
+        #expect(body["presence_penalty"] as? Double == 1.5)
+        #expect(body["structured_outputs"] != nil)
+        #expect(body["max_tokens"] as? Int == 12000)
+    }
+
     @Test(arguments: [
         "http://localhost:8000", "http://127.0.0.1:8000/v1/", "http://[::1]:8000/v1",
         "http://192.168.1.20:8000/v1", "http://10.0.0.8:8000/v1", "http://172.16.0.3:8000/v1",
@@ -99,6 +112,27 @@ struct LocalPerplexityAdapterTests {
     @Test func completeLocalResponseRetainsModel() throws {
         let result = try OMLXAdapter().response(json(localReply()))
         #expect(result == ProviderResponse(text: envelope, model: "local-vision"))
+    }
+
+    @Test func localTruncationExplainsRecoveryWithoutExposingContent() throws {
+        do {
+            _ = try OMLXAdapter().response(json(localReply(text: "private capture", finish: "length")))
+            Issue.record("Expected truncation failure")
+        } catch {
+            #expect(error.localizedDescription.contains("output limit"))
+            #expect(error.localizedDescription.contains("clipboard was not changed"))
+            #expect(!error.localizedDescription.contains("private capture"))
+        }
+    }
+
+    @Test func localModelCapabilitiesUseServerMetadataWithoutGuessingNames() throws {
+        let models = try OMLXAdapter().modelsResponse(json(["data": [
+            ["id": "a", "model_type": "vlm"],
+            ["id": "b-vision", "model_type": "llm"],
+            ["id": "c"],
+            ["id": "d", "model_type": "future-type"]
+        ]]))
+        #expect(models == [ProviderModel(id: "a", imageInput: true), ProviderModel(id: "b-vision", imageInput: false), ProviderModel(id: "c"), ProviderModel(id: "d")])
     }
 
     @Test(arguments: ["length", "tool_calls", "content_filter", "error", ""])

@@ -120,7 +120,7 @@ struct CaptureView: View {
             Button { model.showHistory() } label: {
                 HStack { Label(L10n.text("History"), systemImage: "clock.arrow.circlepath"); Spacer(); Text(L10n.text("\(model.history.count)")).foregroundStyle(.secondary) }
             }.buttonStyle(.plain)
-            Button { model.showSettings() } label: { Label(L10n.text("Settings"), systemImage: "gearshape").foregroundStyle(.secondary) }.buttonStyle(.plain)
+            Button { model.showSettings() } label: { Label(L10n.text("Settings"), systemImage: "gearshape").foregroundStyle(.primary) }.buttonStyle(.plain)
           }.padding(20)
         }.frame(width: 220).frame(maxHeight: .infinity)
             .background(Color(nsColor: .controlBackgroundColor).opacity(0.65))

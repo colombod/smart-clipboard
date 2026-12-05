@@ -2,13 +2,13 @@
 
 **Einmal einrichten. Aufnehmen. Auf Clip ✓ warten. Einfügen.** Die App bleibt in der Menüleiste, bis du sie selbst öffnest.
 
-Diese bebilderte Anleitung gilt für **[0.4 Vorabversion, Build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. Die Bildschirmfotos zeigen die aktuelle Benutzeroberfläche auf Englisch mit Beispieldaten. Klicke auf ein Bild, um es zu vergrößern.
+Diese bebilderte Anleitung gilt für **[0.4 Vorabversion, Build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. Die Bildschirmfotos zeigen die aktuelle Benutzeroberfläche auf Englisch mit Beispieldaten. Klicke auf ein Bild, um es zu vergrößern.
 
 Direkt zu [lokaler KI](#lokale-bildverarbeitung-mit-omlx-einrichten), [Vektorisierung](#ein-bild-als-svg-vektorisieren), [Übersetzung](#sprachen-und-übersetzung) oder [Problemlösungen](#wenn-die-aufnahme-nicht-funktioniert).
 
 ## Installieren und starten
 
-1. [Lade die signierte DMG-Datei herunter](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg), öffne sie und ziehe **Smart Clipboard** in **Programme**.
+1. [Lade die signierte DMG-Datei herunter](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg), öffne sie und ziehe **Smart Clipboard** in **Programme**.
 2. Wirf die DMG-Datei aus, öffne die installierte App und suche nach **Clip** in der Menüleiste. Es gibt kein Dock-Symbol und kein Fenster, das offen bleiben muss.
 3. Öffne **Clip → Einstellungen & Status …**, um die App einzurichten. Aktiviere unter Allgemein **Bei Anmeldung starten**, wenn die App beim Start deines Mac bereitstehen soll.
 
@@ -199,3 +199,9 @@ macOS kann Banner und Töne unterdrücken, während ein Bildschirm geteilt, gesp
 </details>
 
 [Melde ein Problem](https://github.com/colombod/smart-clipboard/issues/new) mit Build-Nummer, macOS-Version, Anbieter und Modell sowie der Fehlermeldung im Menü. Lass Schlüssel und private Bildschirmfotos weg. Der [Stand der Barrierefreiheit](../../ACCESSIBILITY.md) und die [Einschränkungen der Vorabversion](../../releases/v0.4.0-preview.md) beschreiben bekannte Lücken.
+
+### Lokale Modelle und Fehlermeldungen
+
+Ab Build 16 bedeutet **Bildmodell**, dass oMLX Bildunterstützung meldet; **Fähigkeit nicht gemeldet** bedeutet, dass der Server keine Angabe macht. Reine Textmodelle sind ausgeblendet. Wähle ein Modell und teste die Bildverarbeitung. Qwen3-VL-8B ist bei kurzen Notizen und Tabellen schneller. 32B konnte einen dichten Ausschnitt abschließen, bei dem 8B Text wiederholte, war aber langsamer. Qwen4 wurde nicht verifiziert, da das Laden die Freigabe von benutzerdefiniertem Code in oMLX erforderte.
+
+**Ausgabelimit:** Das Modell wurde nicht fertig; die Zwischenablage bleibt unverändert. Versuche einen kleineren Ausschnitt oder ein anderes Modell. Für einfachen Text kannst du den Ausschnitt im Verlauf öffnen und die Texterkennung auf dem Gerät verwenden. **HTTP 409:** Prüfe den Modell-Ladefehler in oMLX.

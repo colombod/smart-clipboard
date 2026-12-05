@@ -10,7 +10,7 @@ if [[ ! -d "$FRAMEWORK" && -z "${SPARKLE_FRAMEWORK:-}" ]]; then
 fi
 [[ -d "$FRAMEWORK" ]] || { echo "Sparkle.framework is missing; resolve the pinned package before packaging." >&2; exit 1; }
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$FRAMEWORK/Resources/Info.plist")"
-[[ "$VERSION" == 2.10.0 ]] || { echo "Expected pinned Sparkle 2.10.0, found $VERSION." >&2; exit 1; }
+[[ "$VERSION" == 2.10.1 ]] || { echo "Expected pinned Sparkle 2.10.1, found $VERSION." >&2; exit 1; }
 mkdir -p "$APP/Contents/Frameworks"
 ditto "$FRAMEWORK" "$APP/Contents/Frameworks/Sparkle.framework"
 FRAMEWORK="$APP/Contents/Frameworks/Sparkle.framework"

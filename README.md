@@ -6,9 +6,9 @@
 
 A quiet Mac menu-bar app that turns a screenshot into text, a table, structured data or SVG. Set your preferences once, then capture and paste without opening the app.
 
-**[Download for Mac](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg)** · Apple Silicon · macOS 14+ · Signed and notarized
+**[Download for Mac](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg)** · Apple Silicon · macOS 14+ · Signed and notarized
 
-Current version: **[0.4 preview build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. [Known preview limitations](docs/releases/v0.4.0-preview.md).
+Current version: **[0.4 preview build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. [Known preview limitations](docs/releases/v0.4.0-preview.md).
 
 ## Get started
 

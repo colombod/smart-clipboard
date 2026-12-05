@@ -6,9 +6,9 @@
 
 Eine unaufdringliche App in der Menüleiste deines Mac, die Bildschirmfotos in Text, Tabellen, strukturierte Daten oder SVG umwandelt. Lege deine Wünsche einmal fest. Danach kannst du aufnehmen und einfügen, ohne die App zu öffnen.
 
-**[Für Mac herunterladen](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg)** · Apple Silicon · macOS 14 oder neuer · Signiert und von Apple notarisiert
+**[Für Mac herunterladen](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg)** · Apple Silicon · macOS 14 oder neuer · Signiert und von Apple notarisiert
 
-Aktuelle Version: **[0.4 Vorabversion, Build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. [Bekannte Einschränkungen der Vorabversion](../../releases/v0.4.0-preview.md).
+Aktuelle Version: **[0.4 Vorabversion, Build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. [Bekannte Einschränkungen der Vorabversion](../../releases/v0.4.0-preview.md).
 
 ## Erste Schritte
 

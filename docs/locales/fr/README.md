@@ -6,9 +6,9 @@
 
 Une app discrète dans la barre des menus du Mac pour transformer une capture en texte, tableau, données structurées ou SVG. Réglez vos préférences une fois, puis capturez et collez sans ouvrir l’app.
 
-**[Télécharger pour Mac](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg)** · Apple Silicon · macOS 14 ou ultérieur · App signée et notariée
+**[Télécharger pour Mac](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg)** · Apple Silicon · macOS 14 ou ultérieur · App signée et notariée
 
-Version actuelle : **[0.4 en préversion, build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. [Limites connues](../../releases/v0.4.0-preview.md).
+Version actuelle : **[0.4 en préversion, build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. [Limites connues](../../releases/v0.4.0-preview.md).
 
 ## Premiers pas
 

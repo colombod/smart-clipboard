@@ -1,0 +1,119 @@
+[
+  {
+    "model": "Qwen3-VL-8B-Instruct-4bit",
+    "fixture": "fixture",
+    "seconds": 0.63,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 705,
+      "completion_tokens": 41,
+      "total_tokens": 746,
+      "input_tokens": 705,
+      "output_tokens": 41,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "time_to_first_token": 0.14,
+      "total_time": 0.61,
+      "prompt_eval_duration": 0.14,
+      "generation_duration": 0.47,
+      "prompt_tokens_per_second": 1389.21,
+      "generation_tokens_per_second": 86.32
+    },
+    "content": "{\n  \"format\": \"text\",\n  \"content\": \"Project note\\nReference: 738194\\nJuniper: 27\\nQuartz: 64\"\n}"
+  },
+  {
+    "model": "Qwen3-VL-8B-Instruct-4bit",
+    "fixture": "table",
+    "seconds": 2.16,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 1317,
+      "completion_tokens": 138,
+      "total_tokens": 1455,
+      "input_tokens": 1317,
+      "output_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "time_to_first_token": 0.56,
+      "total_time": 2.15,
+      "prompt_eval_duration": 0.56,
+      "generation_duration": 1.59,
+      "prompt_tokens_per_second": 2331.71,
+      "generation_tokens_per_second": 86.88
+    },
+    "content": "{\n  \"format\": \"markdown\",\n  \"content\": \"Inventario del proyecto - 5 diciembre 2026\\nC\u00f3digo: 582741\\n\\n| Art\u00edculo   | Cantidad | Precio   |\\n|------------|----------|----------|\\n| Juniper    | 27       | \u20ac12,50   |\\n| Quartz     | 64       | \u20ac8,75    |\\n| Caf\u00e9       | 13       | \u20ac3,20    |\\n\\nEntrega: mi\u00e9rcoles, 9 de diciembre.\\n\\nNota: mantener el idioma original.\"\n}"
+  },
+  {
+    "model": "Qwen3-VL-32B-Instruct-4bit",
+    "fixture": "fixture",
+    "seconds": 7.34,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 705,
+      "completion_tokens": 37,
+      "total_tokens": 742,
+      "input_tokens": 705,
+      "output_tokens": 37,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "model_load_duration": 4.23,
+      "time_to_first_token": 0.96,
+      "total_time": 2.9,
+      "prompt_eval_duration": 0.96,
+      "generation_duration": 1.95,
+      "prompt_tokens_per_second": 735.85,
+      "generation_tokens_per_second": 19.01
+    },
+    "content": "{\"format\": \"text\", \"content\": \"Project note\\nReference: 738194\\nJuniper: 27\\nQuartz: 64\"}"
+  },
+  {
+    "model": "Qwen3-VL-32B-Instruct-4bit",
+    "fixture": "table",
+    "seconds": 7.54,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 1317,
+      "completion_tokens": 131,
+      "total_tokens": 1448,
+      "input_tokens": 1317,
+      "output_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "time_to_first_token": 2.01,
+      "total_time": 7.53,
+      "prompt_eval_duration": 2.01,
+      "generation_duration": 5.52,
+      "prompt_tokens_per_second": 656.03,
+      "generation_tokens_per_second": 23.73
+    },
+    "content": "{\"format\": \"markdown\", \"content\": \"Inventario del proyecto \u2013 5 diciembre 2026\\nC\u00f3digo: 582741\\n\\n| Art\u00edculo | Cantidad | Precio |\\n|----------|----------|--------|\\n| Juniper  | 27       | \u20ac12,50 |\\n| Quartz   | 64       | \u20ac8,75  |\\n| Caf\u00e9     | 13       | \u20ac3,20  |\\n\\nEntrega: mi\u00e9rcoles, 9 de diciembre.\\nNota: mantener el idioma original.\"}"
+  },
+  {
+    "model": "Qwen4-35B-A3B-oQ4e-mtp",
+    "fixture": "fixture",
+    "error": "HTTP Error 409: Conflict",
+    "seconds": 0.27
+  },
+  {
+    "model": "Qwen4-35B-A3B-oQ4e-mtp",
+    "fixture": "table",
+    "error": "HTTP Error 409: Conflict",
+    "seconds": 0.0
+  }
+]

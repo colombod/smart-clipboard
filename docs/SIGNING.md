@@ -63,14 +63,14 @@ These checks cover failure and resume behavior; they do not substitute for Apple
 
 ## Sparkle framework and update keys
 
-The app pins **Sparkle 2.10.0** through Swift Package Manager. `build-app.sh` invokes `embed-sparkle.sh` to copy the framework with its symlinks intact into `Contents/Frameworks`, add the app-relative runtime search path, and sign in this order: Installer XPC service, Downloader XPC service, Autoupdate, Updater app, framework, then the containing app. Downloader retains its entitlements. Developer ID builds apply hardened runtime and timestamps to nested code; development builds remain ad-hoc signed. `--deep` is used for verification only, never signing. This follows [Sparkle's manual signing instructions](https://sparkle-project.org/documentation/sandboxing/#code-signing).
+The app pins **Sparkle 2.10.1** through Swift Package Manager. `build-app.sh` invokes `embed-sparkle.sh` to copy the framework with its symlinks intact into `Contents/Frameworks`, add the app-relative runtime search path, and sign in this order: Installer XPC service, Downloader XPC service, Autoupdate, Updater app, framework, then the containing app. Downloader retains its entitlements. Developer ID builds apply hardened runtime and timestamps to nested code; development builds remain ad-hoc signed. `--deep` is used for verification only, never signing. This follows [Sparkle's manual signing instructions](https://sparkle-project.org/documentation/sandboxing/#code-signing).
 
 The helper finds the framework beside the SwiftPM executable or in `.build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework`; `SPARKLE_FRAMEWORK` can explicitly select another copy of the same pinned version. A missing framework or unexpected version fails packaging. Notarization verifies the signing certificate of each nested helper and framework as well as the app.
 
 Use the `bin` tools from the official matching Sparkle distribution. The resolved package also includes them at `.build/artifacts/sparkle/Sparkle/bin`. On the authorized signing Mac, the owner creates the Ed25519 key in Keychain once:
 
 ```sh
-SPARKLE_TOOLS="/path/to/Sparkle-2.10.0/bin"
+SPARKLE_TOOLS="/path/to/Sparkle-2.10.1/bin"
 "$SPARKLE_TOOLS/generate_keys" --account smart-clipboard
 "$SPARKLE_TOOLS/generate_keys" --account smart-clipboard -p
 ```
@@ -121,7 +121,7 @@ Verification requires the publicly served feed to match the reviewed signed byte
 
 A signed/notarized local 0.4.0 build 10 can test updating to candidate build 11 with the same marketing version, before either candidate or feed is published. Preserve the **entire** bootstrap `dist` directory outside the repository before the final build: filenames use the marketing version, so the final build would replace those assets. Keep each completed notarization state and its checksums with its own build. Never invoke `--resume` against another build or change a submitted binary.
 
-Use a loopback-only test server with a separately prepared appcast pointing to the final notarized ZIP. Sign both the ZIP and test appcast using the same Keychain-backed update key. Sparkle 2.10.0 supports a temporary `SUFeedURL` user-default override for testing; preserve any previous value, stop the app before changing it, and remove/restore the override when testing finishes. Keep signed-feed enforcement, archive verification and Developer ID validation enabled throughout. The public release scripts intentionally generate only public GitHub URLs; never upload the private test feed as the public feed.
+Use a loopback-only test server with a separately prepared appcast pointing to the final notarized ZIP. Sign both the ZIP and test appcast using the same Keychain-backed update key. Sparkle 2.10.1 supports a temporary `SUFeedURL` user-default override for testing; preserve any previous value, stop the app before changing it, and remove/restore the override when testing finishes. Keep signed-feed enforcement, archive verification and Developer ID validation enabled throughout. The public release scripts intentionally generate only public GitHub URLs; never upload the private test feed as the public feed.
 
 Install the authorized bootstrap, opt into previews explicitly, and test a real Sparkle update to build 11 while checking preferences/history, permission continuity and the configured local provider. Confirm quiet scheduled checking separately from an explicitly requested install. Restore the original release preference and public HTTPS feed after the private test. Verify both successful installation and tampered-feed/archive rejection before publication. The release scripts do not install the app, enable preview preference, change permissions, or prove this migration succeeded. Returning from a preview to stable also requires a higher stable build number; channel changes do not authorize a downgrade.
 

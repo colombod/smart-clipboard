@@ -9,6 +9,19 @@ import Yams
 @MainActor struct OMLXLiveTests {
     private static let instruction = "Preserve the visible code, item names, and quantities exactly in every output, including descriptions and SVG text. Include all table contents."
 
+    @Test(.enabled(if: OMLXLiveEnvironment.enabled))
+    func textAndAutoCompleteThroughSelectedLocalModel() async throws {
+        let profile = ConnectionProfile(provider: .omlx, model: OMLXLiveEnvironment.value("MODEL"), endpoint: OMLXLiveEnvironment.value("URL"))
+        let client = ProviderClient()
+        defer { client.session.invalidateAndCancel() }
+        let code = String(Int.random(in: 100_000...999_999))
+        let png = try fixturePNG(code: code)
+        for format in [OutputFormat.text, .auto] {
+            let conversion = try await client.convert(png: png, profile: profile, key: "", format: format, instruction: Self.instruction)
+            #expect(failures(in: conversion.result, requested: format, code: code).isEmpty)
+        }
+    }
+
     @Test func fixtureChecksRejectFormattingAndAssociationErrors() {
         let table = "Code: 123456\n| Item | Quantity |\n|---|---|\n| Juniper | 27 |\n| Quartz | 64 |"
         #expect(!failures(in: ConversionResult(format: .text, content: table), requested: .text, code: "123456").isEmpty)

@@ -2,13 +2,13 @@
 
 **Configura una volta. Acquisisci. Attendi Clip ✓. Incolla.** L’app resta nella barra dei menu finché non chiedi di aprirla.
 
-Guida alla **[0.4 in anteprima, build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. Le immagini mostrano le viste attuali in inglese con dati di esempio; selezionale per ingrandirle.
+Guida alla **[0.4 in anteprima, build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. Le immagini mostrano le viste attuali in inglese con dati di esempio; selezionale per ingrandirle.
 
 Vai a [IA locale](#configurare-omlx), [vettorizzazione](#creare-svg-dalle-immagini), [traduzione](#lingue-e-traduzione) o [risoluzione dei problemi](#se-la-cattura-non-funziona).
 
 ## Installare e avviare
 
-1. [Scarica il DMG firmato](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg), aprilo e trascina **Smart Clipboard** in **Applicazioni**.
+1. [Scarica il DMG firmato](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg), aprilo e trascina **Smart Clipboard** in **Applicazioni**.
 2. Espelli il DMG, avvia l’app installata e cerca **Clip** nella barra dei menu. Non ci sono icone nel Dock o finestre da tenere aperte.
 3. Apri **Clip → Impostazioni e stato…**. Attiva **Avvia al login** in Generali per trovarla pronta all’avvio del Mac.
 
@@ -199,3 +199,9 @@ macOS può sopprimere banner e suoni durante condivisione, duplicazione o regist
 </details>
 
 [Segnala un problema](https://github.com/colombod/smart-clipboard/issues/new) indicando build, versione macOS, servizio/modello ed errore del menu. Non includere chiavi o immagini private. Consulta lo [stato dell’accessibilità](../../ACCESSIBILITY.md) e i [limiti dell’anteprima](../../releases/v0.4.0-preview.md).
+
+### Modelli locali e messaggi di errore
+
+Dalla build 16, **visivo** indica il supporto immagini dichiarato da oMLX; **capacità non dichiarata** indica che il server non lo specifica. I modelli solo testo sono nascosti. Seleziona un modello ed esegui **Prova elaborazione immagini**. Qwen3-VL-8B è più rapido per note e tabelle brevi; 32B ha completato una cattura densa che causava ripetizioni in 8B, ma è più lento. Qwen4 non è stato verificato perché non si caricava senza autorizzare codice personalizzato in oMLX.
+
+**Limite di output:** il modello non ha terminato e gli appunti sono invariati. Prova un ritaglio più piccolo o un altro modello. Per testo semplice, apri la cattura dalla cronologia e usa l’estrazione sul dispositivo. **HTTP 409:** controlla l’errore di caricamento del modello in oMLX.

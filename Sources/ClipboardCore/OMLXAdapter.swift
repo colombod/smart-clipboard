@@ -9,7 +9,7 @@ public struct OMLXAdapter: ImageProviderAdapter {
         let url = try endpoint(profile, route: "chat/completions", key: key)
         let prompt = ConversionProtocol.prompt(format: format, instruction: instruction)
         // Unlike response_format, structured_outputs fails if grammar enforcement is unavailable.
-        return try ProviderWire.request(url: url, key: key, body: [
+        var body: [String: Any] = [
             "model": model,
             "stream": false,
             "max_tokens": 12000,
@@ -26,11 +26,26 @@ public struct OMLXAdapter: ImageProviderAdapter {
                     ["type": "image_url", "image_url": ["url": "data:image/png;base64," + png.base64EncodedString()]]
                 ]]
             ]
-        ])
+        ]
+        if model.lowercased().contains("qwen3-vl"), model.lowercased().contains("instruct") {
+            // Use Qwen3-VL's published Instruct image settings rather than forcing
+            // greedy decoding. Difficult captures can still loop; keep the JSON
+            // grammar and completion checks instead of accepting truncated output.
+            body["temperature"] = 0.7
+            body["top_p"] = 0.8
+            body["top_k"] = 20
+            body["repetition_penalty"] = 1.0
+            body["presence_penalty"] = 1.5
+        }
+        return try ProviderWire.request(url: url, key: key, body: body)
     }
 
     public func response(_ data: Data) throws -> ProviderResponse {
         let body = try LocalPerplexityResponse.object(data)
+        if let choices = body["choices"] as? [[String: Any]], choices.count == 1,
+           choices.first?["finish_reason"] as? String == "length" {
+            throw ClipError.message(L10n.text("oMLX reached the output limit before finishing. Your clipboard was not changed. Try a smaller capture or choose another vision model in Settings → Connection."))
+        }
         guard let choices = body["choices"] as? [[String: Any]], choices.count == 1,
               let choice = choices.first, choice["finish_reason"] as? String == "stop",
               let message = choice["message"] as? [String: Any],
@@ -52,8 +67,21 @@ public struct OMLXAdapter: ImageProviderAdapter {
     }
 
     public func modelsResponse(_ data: Data) throws -> [ProviderModel] {
-        // oMLX's public model list does not advertise vision capability.
-        try ProviderWire.listedModels(data)
+        let body = try ProviderWire.json(data)
+        guard let rows = body["data"] as? [[String: Any]] else {
+            throw ClipError.message(L10n.text("Could not read the provider’s model list. Enter a model manually."))
+        }
+        return rows.compactMap { row in
+            guard let id = row["id"] as? String else { return nil }
+            // New oMLX versions advertise this. Older servers remain usable but unverified.
+            let imageInput: Bool?
+            switch row["model_type"] as? String {
+            case "vlm": imageInput = true
+            case "llm", "embedding", "reranker": imageInput = false
+            default: imageInput = nil
+            }
+            return ProviderModel(id: id, imageInput: imageInput)
+        }.sorted { $0.id < $1.id }
     }
 
     private func endpoint(_ profile: ConnectionProfile, route: String, key: String) throws -> URL {

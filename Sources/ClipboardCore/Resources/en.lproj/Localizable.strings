@@ -2,7 +2,8 @@
 "%1$@" = "%1$@";
 "%1$@  anywhere on your Mac" = "%1$@  anywhere on your Mac";
 "%1$@ (HTTP %2$@): %3$@" = "%1$@ (HTTP %2$@): %3$@";
-"%1$@ (image support unverified)" = "%1$@ (image support unverified)";
+"%1$@ (capability not reported)" = "%1$@ (capability not reported)";
+"%1$@ (vision)" = "%1$@ (vision)";
 "%1$@ copied." = "%1$@ copied.";
 "%1$@ copied. Ready to paste." = "%1$@ copied. Ready to paste.";
 "%1$@ did not return an HTTP response." = "%1$@ did not return an HTTP response.";
@@ -228,7 +229,6 @@
 "Model (optional)" = "Model (optional)";
 "Model list refreshed. Choose a model, then test image processing." = "Model list refreshed. Choose a model, then test image processing.";
 "Model refresh cancelled." = "Model refresh cancelled.";
-"Models known to accept only text are hidden. You can enter a model manually; a model list alone does not confirm image support." = "Models known to accept only text are hidden. You can enter a model manually; a model list alone does not confirm image support.";
 "Move Smart Clipboard to Applications before enabling launch at login." = "Move Smart Clipboard to Applications before enabling launch at login.";
 "Network requests are unavailable in the isolated accessibility audit." = "Network requests are unavailable in the isolated accessibility audit.";
 "New API key" = "New API key";
@@ -332,6 +332,7 @@
 "Select a region" = "Select a region";
 "Select a region or window" = "Select a region or window";
 "Select a region or window. Press Escape to cancel." = "Select a region or window. Press Escape to cancel.";
+"Server API key (optional)" = "Server API key (optional)";
 "Server address" = "Server address";
 "Settings" = "Settings";
 "Settings & Status…" = "Settings & Status…";
@@ -372,6 +373,7 @@
 "The image is too large. Try a smaller capture." = "The image is too large. Try a smaller capture.";
 "The local tracing component is missing. Reinstall Smart Clipboard to restore it." = "The local tracing component is missing. Reinstall Smart Clipboard to restore it.";
 "The local tracing component returned an invalid result." = "The local tracing component returned an invalid result.";
+"The model could not load or is busy. Check the model’s status in your server app, then retry or choose another vision model." = "The model could not load or is busy. Check the model’s status in your server app, then retry or choose another vision model.";
 "The model returned %1$@ instead of %2$@. Try again." = "The model returned %1$@ instead of %2$@. Try again.";
 "The model returned an invalid conversion. Choose a model that supports image input and structured output." = "The model returned an invalid conversion. Choose a model that supports image input and structured output.";
 "The model returned an unexpected format. Try converting again or choose a specific format." = "The model returned an unexpected format. Try converting again or choose a specific format.";
@@ -385,6 +387,7 @@
 "The provider response was too large. Try a smaller capture." = "The provider response was too large. Try a smaller capture.";
 "The provider returned an unreadable response." = "The provider returned an unreadable response.";
 "The saved API key needs Keychain access. Open Settings → Connection and choose Authorize saved key, or save a new key." = "The saved API key needs Keychain access. Open Settings → Connection and choose Authorize saved key, or save a new key.";
+"The selected model does not accept images. Choose a vision model in Settings → Connection. Your clipboard was not changed." = "The selected model does not accept images. Choose a vision model in Settings → Connection. Your clipboard was not changed.";
 "The selected model or API address is unavailable. Check Settings → Connection." = "The selected model or API address is unavailable. Check Settings → Connection.";
 "The selected oMLX model is no longer available. Choose a listed vision model in Settings → Connection." = "The selected oMLX model is no longer available. Choose a listed vision model in Settings → Connection.";
 "The server redirected the request. Check the configured address." = "The server redirected the request. Check the configured address.";
@@ -427,6 +430,7 @@
 "Version %1$@" = "Version %1$@";
 "Version %1$@ is available." = "Version %1$@ is available.";
 "Version %1$@ · Build %2$@" = "Version %1$@ · Build %2$@";
+"Vision means the server reports image support. Capability not reported means the server did not specify it. Text-only models are hidden. Test image processing to check that your selected model actually works." = "Vision means the server reports image support. Capability not reported means the server did not specify it. Text-only models are hidden. Test image processing to check that your selected model actually works.";
 "Vision model" = "Vision model";
 "Waiting for notification permission" = "Waiting for notification permission";
 "When a capture is ready to paste" = "When a capture is ready to paste";
@@ -452,4 +456,5 @@
 "macOS permission is granted. Notifications are off in this app." = "macOS permission is granted. Notifications are off in this app.";
 "macOS shortcut" = "macOS shortcut";
 "oMLX did not finish the conversion. Try a smaller capture or another image-capable local model." = "oMLX did not finish the conversion. Try a smaller capture or another image-capable local model.";
+"oMLX reached the output limit before finishing. Your clipboard was not changed. Try a smaller capture or choose another vision model in Settings → Connection." = "oMLX reached the output limit before finishing. Your clipboard was not changed. Try a smaller capture or choose another vision model in Settings → Connection.";
 "oMLX returned a tool request or no usable conversion. The clipboard was not changed." = "oMLX returned a tool request or no usable conversion. The clipboard was not changed.";

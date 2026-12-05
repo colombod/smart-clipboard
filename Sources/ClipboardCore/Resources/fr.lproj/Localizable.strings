@@ -2,7 +2,6 @@
 "%1$@" = "%1$@";
 "%1$@  anywhere on your Mac" = "%1$@  partout sur votre Mac";
 "%1$@ (HTTP %2$@): %3$@" = "%1$@ (HTTP %2$@) : %3$@";
-"%1$@ (image support unverified)" = "%1$@ (prise en charge des images non vérifiée)";
 "%1$@ copied." = "Copie effectuée : %1$@.";
 "%1$@ copied. Ready to paste." = "Copie effectuée : %1$@. Prêt à coller.";
 "%1$@ did not return an HTTP response." = "%1$@ n’a pas renvoyé de réponse HTTP.";
@@ -228,7 +227,6 @@
 "Model (optional)" = "Modèle (facultatif)";
 "Model list refreshed. Choose a model, then test image processing." = "Liste des modèles actualisée. Choisissez un modèle, puis testez le traitement d’images.";
 "Model refresh cancelled." = "Actualisation des modèles annulée.";
-"Models known to accept only text are hidden. You can enter a model manually; a model list alone does not confirm image support." = "Les modèles connus pour n’accepter que du texte sont masqués. Vous pouvez saisir un modèle manuellement ; la liste seule ne confirme pas la prise en charge des images.";
 "Move Smart Clipboard to Applications before enabling launch at login." = "Déplacez Smart Clipboard dans Applications avant d’activer l’ouverture à la session.";
 "Network requests are unavailable in the isolated accessibility audit." = "Les requêtes réseau sont indisponibles dans l’audit d’accessibilité isolé.";
 "New API key" = "Nouvelle clé API";
@@ -453,3 +451,17 @@
 "macOS shortcut" = "Raccourci macOS";
 "oMLX did not finish the conversion. Try a smaller capture or another image-capable local model." = "oMLX n’a pas terminé la conversion. Essayez une capture plus petite ou un autre modèle local compatible avec les images.";
 "oMLX returned a tool request or no usable conversion. The clipboard was not changed." = "oMLX a renvoyé une demande d’outil ou aucune conversion utilisable. Le presse-papiers n’a pas été modifié.";
+
+"oMLX reached the output limit before finishing. Your clipboard was not changed. Try a smaller capture or choose another vision model in Settings → Connection." = "oMLX a atteint la limite de sortie avant de terminer. Le presse-papiers n’a pas été modifié. Essayez une capture plus petite ou choisissez un autre modèle de vision dans Réglages → Connexion.";
+
+"The model could not load or is busy. Check the model’s status in your server app, then retry or choose another vision model." = "Le modèle n’a pas pu être chargé ou est occupé. Vérifiez son état dans l’application du serveur, puis réessayez ou choisissez un autre modèle de vision.";
+
+"The selected model does not accept images. Choose a vision model in Settings → Connection. Your clipboard was not changed." = "Le modèle sélectionné n’accepte pas les images. Choisissez un modèle de vision dans Réglages → Connexion. Le presse-papiers n’a pas été modifié.";
+
+"%1$@ (vision)" = "%1$@ (vision)";
+
+"%1$@ (capability not reported)" = "%1$@ (capacité non indiquée)";
+
+"Vision means the server reports image support. Capability not reported means the server did not specify it. Text-only models are hidden. Test image processing to check that your selected model actually works." = "Vision signifie que le serveur indique la prise en charge des images. Capacité non indiquée signifie que le serveur ne la précise pas. Les modèles de texte seul sont masqués. Testez le traitement d’images pour vérifier que le modèle sélectionné fonctionne.";
+
+"Server API key (optional)" = "Clé API du serveur (facultative)";

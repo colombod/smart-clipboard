@@ -2,13 +2,13 @@
 
 **Configura una vez. Captura. Espera a Clip ✓. Pega.** La app permanece en la barra de menús hasta que quieras abrirla.
 
-Guía de **[0.4 preliminar, compilación 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. Las imágenes muestran vistas actuales en inglés con datos de ejemplo; selecciónalas para ampliarlas.
+Guía de **[0.4 preliminar, compilación 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. Las imágenes muestran vistas actuales en inglés con datos de ejemplo; selecciónalas para ampliarlas.
 
 Ir a [IA local](#configurar-omlx), [vectorización](#vectorizar-una-imagen), [traducción](#idiomas-y-traducción) o [solución de problemas](#si-la-captura-no-funciona).
 
 ## Instalar y empezar
 
-1. [Descarga el DMG firmado](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg), ábrelo y arrastra **Smart Clipboard** a **Aplicaciones**.
+1. [Descarga el DMG firmado](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg), ábrelo y arrastra **Smart Clipboard** a **Aplicaciones**.
 2. Expulsa el DMG, abre la app instalada y busca **Clip** en la barra de menús. No hay icono en el Dock ni ventana que debas mantener abierta.
 3. Abre **Clip → Ajustes y estado…**. Activa **Abrir al iniciar sesión** en General si quieres que esté lista al arrancar el Mac.
 
@@ -199,3 +199,9 @@ macOS puede ocultar avisos y sonidos al compartir, duplicar o grabar la pantalla
 </details>
 
 [Informa de un problema](https://github.com/colombod/smart-clipboard/issues/new) con la compilación, versión de macOS, proveedor/modelo y error del menú. No incluyas claves ni capturas privadas. Consulta también el [estado de accesibilidad](../../ACCESSIBILITY.md) y las [limitaciones de la versión preliminar](../../releases/v0.4.0-preview.md).
+
+### Modelos locales y mensajes de error
+
+Desde la compilación 16, **visión** indica que oMLX declara compatibilidad con imágenes; **capacidad no indicada** significa que el servidor no la especifica. Los modelos de solo texto están ocultos. Selecciona un modelo y prueba el procesamiento de imágenes. Qwen3-VL-8B es más rápido para notas y tablas cortas; 32B completó una captura densa que provocaba repeticiones en 8B, pero es más lento. Qwen4 no se ha verificado porque no se cargaba sin autorizar código personalizado en oMLX.
+
+**Límite de salida:** el modelo no terminó y el portapapeles no ha cambiado. Prueba un recorte más pequeño u otro modelo. Para texto simple, abre la captura desde el historial y usa la extracción en el dispositivo. **HTTP 409:** revisa el error de carga del modelo en oMLX.
