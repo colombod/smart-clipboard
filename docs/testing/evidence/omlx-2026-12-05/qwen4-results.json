@@ -1,0 +1,54 @@
+[
+  {
+    "model": "Qwen4-35B-A3B-oQ4e-mtp",
+    "fixture": "fixture",
+    "seconds": 1.03,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 729,
+      "completion_tokens": 44,
+      "total_tokens": 773,
+      "input_tokens": 729,
+      "output_tokens": 44,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "time_to_first_token": 0.74,
+      "total_time": 1.02,
+      "prompt_eval_duration": 0.74,
+      "generation_duration": 0.28,
+      "prompt_tokens_per_second": 983.7,
+      "generation_tokens_per_second": 158.27
+    },
+    "content": "{\n  \"format\": \"text\",\n  \"content\": \"Project note\\nReference: 738194\\nJuniper: 27\\nQuartz: 64\"\n}"
+  },
+  {
+    "model": "Qwen4-35B-A3B-oQ4e-mtp",
+    "fixture": "table",
+    "seconds": 1.37,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 1341,
+      "completion_tokens": 120,
+      "total_tokens": 1461,
+      "input_tokens": 1341,
+      "output_tokens": 120,
+      "prompt_tokens_details": {
+        "cached_tokens": 259
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "time_to_first_token": 0.55,
+      "total_time": 1.37,
+      "prompt_eval_duration": 0.55,
+      "generation_duration": 0.82,
+      "prompt_tokens_per_second": 1969.68,
+      "generation_tokens_per_second": 146.81
+    },
+    "content": "{\"format\": \"markdown\", \"content\": \"# Inventario del proyecto \u2014 5 diciembre 2026\\n**C\u00f3digo:** 582741\\n\\n| Art\u00edculo | Cantidad | Precio |\\n|---|---|---|\\n| Juniper | 27 | \u20ac12,50 |\\n| Quartz | 64 | \u20ac8,75 |\\n| Caf\u00e9 | 13 | \u20ac3,20 |\\n\\n**Entrega:** mi\u00e9rcoles, 9 de diciembre.\\n\\n**Nota:** mantener el idioma original.\"}"
+  }
+]

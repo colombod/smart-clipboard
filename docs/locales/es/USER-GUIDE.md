@@ -202,6 +202,6 @@ macOS puede ocultar avisos y sonidos al compartir, duplicar o grabar la pantalla
 
 ### Modelos locales y mensajes de error
 
-Desde la compilación 16, **visión** indica que oMLX declara compatibilidad con imágenes; **capacidad no indicada** significa que el servidor no la especifica. Los modelos de solo texto están ocultos. Selecciona un modelo y prueba el procesamiento de imágenes. Qwen3-VL-8B es más rápido para notas y tablas cortas; 32B completó una captura densa que provocaba repeticiones en 8B, pero es más lento. Qwen4 no se ha verificado porque no se cargaba sin autorizar código personalizado en oMLX.
+Desde la compilación 16, **visión** indica que oMLX declara compatibilidad con imágenes; **capacidad no indicada** significa que el servidor no la especifica. Los modelos de solo texto están ocultos. Selecciona un modelo y prueba el procesamiento de imágenes. Qwen3-VL-8B es más rápido para notas y tablas cortas; 32B completó una captura densa que provocaba repeticiones en 8B, pero es más lento. Tras autorizar el código personalizado del modelo en oMLX, Qwen4 superó las pruebas de notas y tablas y completó la captura densa en unos 9 segundos, con algunos errores en identificadores técnicos pequeños. Autoriza código personalizado solo de fuentes de confianza.
 
 **Límite de salida:** el modelo no terminó y el portapapeles no ha cambiado. Prueba un recorte más pequeño u otro modelo. Para texto simple, abre la captura desde el historial y usa la extracción en el dispositivo. **HTTP 409:** revisa el error de carga del modelo en oMLX.

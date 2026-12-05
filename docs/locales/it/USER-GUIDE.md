@@ -202,6 +202,6 @@ macOS può sopprimere banner e suoni durante condivisione, duplicazione o regist
 
 ### Modelli locali e messaggi di errore
 
-Dalla build 16, **visivo** indica il supporto immagini dichiarato da oMLX; **capacità non dichiarata** indica che il server non lo specifica. I modelli solo testo sono nascosti. Seleziona un modello ed esegui **Prova elaborazione immagini**. Qwen3-VL-8B è più rapido per note e tabelle brevi; 32B ha completato una cattura densa che causava ripetizioni in 8B, ma è più lento. Qwen4 non è stato verificato perché non si caricava senza autorizzare codice personalizzato in oMLX.
+Dalla build 16, **visivo** indica il supporto immagini dichiarato da oMLX; **capacità non dichiarata** indica che il server non lo specifica. I modelli solo testo sono nascosti. Seleziona un modello ed esegui **Prova elaborazione immagini**. Qwen3-VL-8B è più rapido per note e tabelle brevi; 32B ha completato una cattura densa che causava ripetizioni in 8B, ma è più lento. Dopo aver autorizzato il codice personalizzato per il modello in oMLX, Qwen4 ha superato le prove di note e tabelle e completato la cattura densa in circa 9 secondi, con alcuni errori negli identificatori tecnici piccoli. Abilita codice personalizzato solo da fonti affidabili.
 
 **Limite di output:** il modello non ha terminato e gli appunti sono invariati. Prova un ritaglio più piccolo o un altro modello. Per testo semplice, apri la cattura dalla cronologia e usa l’estrazione sul dispositivo. **HTTP 409:** controlla l’errore di caricamento del modello in oMLX.
