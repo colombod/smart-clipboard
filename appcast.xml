@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><item><title>Smart Clipboard 0.4.0 Preview</title><sparkle:version>15</sparkle:version><sparkle:shortVersionString>0.4.0</sparkle:shortVersionString><sparkle:channel>preview</sparkle:channel><sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements><pubDate>Wed, 23 Sep 2026 12:21:03 +0000</pubDate><description sparkle:format="plain-text"># Smart Clipboard 0.4.0 preview — build 15
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><item><title>Smart Clipboard 0.4.0 Preview</title><sparkle:version>16</sparkle:version><sparkle:shortVersionString>0.4.0</sparkle:shortVersionString><sparkle:channel>preview</sparkle:channel><sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements><pubDate>Sat, 05 Dec 2026 15:43:50 +0000</pubDate><description sparkle:format="plain-text"># Smart Clipboard 0.4 Preview — Build 16
+
+This update makes local-model setup and conversion failures easier to understand. Normal capture still runs quietly: select your region or window, wait for Clip ✓, then paste.
+
+- oMLX’s reported vision capabilities now appear in the model picker. Text-only models are hidden and rejected before a screenshot is uploaded. Older servers remain supported with a “capability not reported” label.
+- Output-limit failures explain that conversion did not finish and the previous clipboard is intact. Model-loading conflicts point you to the server’s model status.
+- Optional local-server authentication is collapsed so model selection and the connection test are easier to find. The model picker stays available after choosing a model. Settings no longer looks disabled in the sidebar.
+- Qwen3-VL Instruct requests use the model publisher’s image-sampling settings instead of forcing greedy decoding. Strict JSON and completion validation remain enabled. This does **not** eliminate every repetition problem.
+- Sparkle is updated to 2.10.1, including fixes to update installation and release-note handling.
+- Updated help, sample screenshots and interface text in English, Italian, Spanish, French and German.
+
+## Which local model?
+
+Qwen3-VL-8B remains the faster starting point for short notes and tables. Qwen3-VL-32B completed a dense capture that repeatedly exhausted 8B’s output limit, but took longer. Both passed the generated text/table checks; these are limited tests, not an all-image accuracy guarantee. After enabling per-model custom-code trust in oMLX, Qwen4 passed the app’s generated text/Auto checks and completed the dense capture in 9.17 seconds. Some small technical identifiers were transcribed incorrectly; this is a promising candidate, not an exact-OCR guarantee. Only enable custom model code for sources you trust. The text-only Qwen3.8 model is not suitable for this image route.
+
+If a capture still fails, try a tighter crop or select 32B in Settings → Connection. For plain text without AI, open the clip and choose Extract text on device. Saved settings, shortcuts, history and the selected model are preserved; this update does not silently switch providers or models.
+
+Apple Silicon · macOS 14 or later. Description and AI-generated SVG retain the existing preview limitations. On-device SVG tracing does not require an AI model.
+</description><enclosure url="https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.zip" sparkle:edSignature="AYeb8lVWc63kqtWU7EtrHvsv3BUuQujPPM3hKumBKVjHQme/KTE5gUijcBxVTGp/grlDXUkjRQisbF6s8U2PCA==" length="4003733" type="application/octet-stream"></enclosure></item><item><title>Smart Clipboard 0.4.0 Preview</title><sparkle:version>15</sparkle:version><sparkle:shortVersionString>0.4.0</sparkle:shortVersionString><sparkle:channel>preview</sparkle:channel><sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion><sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements><pubDate>Wed, 23 Sep 2026 12:21:03 +0000</pubDate><description sparkle:format="plain-text"># Smart Clipboard 0.4.0 preview — build 15
 
 Clearer capture shortcuts and illustrated help in five languages.
 
@@ -121,6 +139,6 @@ Tests used a 128 GiB Apple Silicon Mac and the unmodified official **oMLX 0.7.0.
 
 This is an opt-in preview, not a claim that every provider, output type, assistive technology or hardware configuration has passed all acceptance gates. The [UAT criteria](https://github.com/colombod/smart-clipboard/blob/7cdf6985e98da19e98de60b44247150689f35521/docs/UAT.md) distinguish automated checks, synthetic tests and actual capture evidence.
 </description><enclosure url="https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.11/Smart-Clipboard-0.4.0-macOS-arm64.zip" sparkle:edSignature="RvrNPN6aUEID18zw5zIYTBnQNuT+mZUzOkVyAqobLeBiJorCfrCUZ//GsqvarGDOp5Q3q5Vd+pxjU2i9f585Cg==" length="3555318" type="application/octet-stream"></enclosure></item><title>Smart Clipboard updates</title><link>https://colombod.github.io/smart-clipboard/appcast.xml</link><description>Signed Smart Clipboard releases</description></channel></rss><!-- sparkle-signatures:
-edSignature: WgliQE/p18KZGmodalGVrqtAaHuBa5XFDTwPEQ1n/OxPEpZuGaE8toWOWVbVTnlmdgEJovdfgzqg+dVu0FxEAg==
-length: 20169
+edSignature: lAkZp2HrCpdvsWsTuMWXcd87Bs+fFYxWMyIej+i8pm6HqHmFW62KSqEcjwIzD1D46mx3foemNyfxSQ3oHLU0CQ==
+length: 23329
 -->
