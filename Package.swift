@@ -8,7 +8,7 @@ let package = Package(
     products: [.executable(name: "SmartClipboard", targets: ["SmartClipboard"])],
     dependencies: [
         .package(url: "https://github.com/jpsim/Yams.git", exact: "6.2.2"),
-        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.10.0")
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.10.1")
     ],
     targets: [
         .target(name: "ClipboardCore", dependencies: [.product(name: "Yams", package: "Yams")], resources: [.process("Resources")]),

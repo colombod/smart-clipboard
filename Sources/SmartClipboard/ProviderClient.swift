@@ -40,6 +40,7 @@ struct ProviderClient {
             case 300..<400: detail = L10n.text("The server redirected the request. Check the configured address.")
             case 401, 403: detail = L10n.text("Check the saved key and access to the selected model in Settings → Connection.")
             case 404: detail = L10n.text("The selected model or API address is unavailable. Check Settings → Connection.")
+            case 409: detail = L10n.text("The model could not load or is busy. Check the model’s status in your server app, then retry or choose another vision model.")
             case 413: detail = L10n.text("The image is too large. Try a smaller capture.")
             case 429: detail = L10n.text("The account reached a usage or rate limit. Check the provider account before retrying.")
             case 500..<600: detail = L10n.text("The provider is temporarily unavailable. Try again later.")
@@ -66,6 +67,9 @@ struct ProviderClient {
             let selected = try ProviderWire.requireModel(profile)
             guard available.contains(where: { $0.id == selected }) else {
                 throw ClipError.message(L10n.text("The selected oMLX model is no longer available. Choose a listed vision model in Settings → Connection."))
+            }
+            guard available.first(where: { $0.id == selected })?.imageInput != false else {
+                throw ClipError.message(L10n.text("The selected model does not accept images. Choose a vision model in Settings → Connection. Your clipboard was not changed."))
             }
         }
         let request = try adapter.request(profile: profile, png: png, key: key, format: format, instruction: instruction)

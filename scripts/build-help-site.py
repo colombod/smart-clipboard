@@ -2,7 +2,7 @@
 """Build the static GitHub Pages help bundle. Requires Pandoc; never publishes.
 
 Example:
-  uv run --no-project python scripts/build-help-site.py --ref v0.4.0-preview.15 \
+  uv run --no-project python scripts/build-help-site.py --ref v0.4.0-preview.16 \
       --output /private/tmp/smart-clipboard-deploy/help-site
 
 README.md, docs/USER-GUIDE.md and their docs/locales translations are the content

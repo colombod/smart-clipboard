@@ -85,6 +85,31 @@ private final class ProviderHTTPFixture: URLProtocol, @unchecked Sendable {
         #expect(ProviderHTTPFixture.requests.first?.url?.path == "/v1/models")
     }
 
+    @Test func textOnlyLocalModelNeverUploadsScreenshot() async {
+        let client = client(status: 200, body: #"{"data":[{"id":"text-model","model_type":"llm"}]}"#)
+        defer { client.session.invalidateAndCancel() }
+        do {
+            _ = try await client.convert(png: Data([1]), profile: ConnectionProfile(provider: .omlx, model: "text-model"), key: "", format: .text, instruction: "")
+            Issue.record("Expected incompatible model failure")
+        } catch {
+            #expect(error.localizedDescription.contains("does not accept images"))
+        }
+        #expect(ProviderHTTPFixture.requests.count == 1)
+        #expect(ProviderHTTPFixture.requests.first?.httpMethod == "GET")
+    }
+
+    @Test func modelLoadConflictIsActionableAndDoesNotExposeServerPaths() async {
+        let client = client(status: 409, body: #"{"error":{"message":"private model path and server details"}}"#)
+        defer { client.session.invalidateAndCancel() }
+        do {
+            _ = try await client.send(URLRequest(url: URL(string: "http://127.0.0.1:8999/v1/chat/completions")!), provider: .omlx)
+            Issue.record("Expected model load failure")
+        } catch {
+            #expect(error.localizedDescription.contains("could not load or is busy"))
+            #expect(!error.localizedDescription.contains("private model path"))
+        }
+    }
+
     @Test func oversizedResponseIsStoppedBeforeDecoding() async {
         let client = client(status: 200, body: String(repeating: "x", count: 2_000_001))
         defer { client.session.invalidateAndCancel() }

@@ -2,13 +2,13 @@
 
 **Set up once. Capture. Wait for Clip ✓. Paste.** The app stays in the menu bar until you ask to open it.
 
-This illustrated guide covers **[0.4 preview build 15](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.15)**. Screenshots show current app views with sample data; select one to enlarge it.
+This illustrated guide covers **[0.4 preview build 16](https://github.com/colombod/smart-clipboard/releases/tag/v0.4.0-preview.16)**. Screenshots show current app views with sample data; select one to enlarge it.
 
 Jump to [local AI](#set-up-local-image-processing-with-omlx), [picture tracing](#trace-a-picture-to-svg), [translation](#languages-and-translation) or [troubleshooting](#if-capture-does-not-work).
 
 ## Install and start
 
-1. [Download the signed DMG](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.15/Smart-Clipboard-0.4.0-macOS-arm64.dmg), open it and drag **Smart Clipboard** into **Applications**.
+1. [Download the signed DMG](https://github.com/colombod/smart-clipboard/releases/download/v0.4.0-preview.16/Smart-Clipboard-0.4.0-macOS-arm64.dmg), open it and drag **Smart Clipboard** into **Applications**.
 2. Eject the DMG, open the installed app and find **Clip** in the menu bar. There is no Dock icon or window to keep open.
 3. Open **Clip → Settings & Status** for setup. Enable **Launch at login** in General if you want it ready when your Mac starts.
 
@@ -81,6 +81,12 @@ The measured 32B download matches [publisher revision `6e5644d`](https://hugging
 For observed outputs and the distinction between automated checks and visual quality, see [the local test evidence](testing/OMLX.md). Description and SVG remain experimental in this preview and have not passed all-format quality acceptance.
 
 </details>
+
+### Choosing a local model
+
+In **Settings → Connection**, choose **Refresh models**, then select a model. **Vision** means oMLX reports image support; it is not an accuracy guarantee. **Capability not reported** means the server did not supply that information. Text-only models are hidden. Choose **Test image processing** to verify the selected connection with a sample image.
+
+Our December 2026 check with oMLX 0.8.5 found Qwen3-VL-8B faster for short notes and tables. Qwen3-VL-32B completed a dense capture that made 8B repeat until its output limit, but was slower. Neither is guaranteed to read every capture correctly. Qwen4 was installed but could not load because it required custom-code trust in oMLX; we have not verified its extraction quality. See [current test evidence](testing/OMLX-2026-12.md).
 
 ## Choose another connection
 
@@ -179,7 +185,8 @@ Stable releases are the default. Choose **About → Releases → Stable and prev
 | Shortcut does nothing | Check **Settings → Shortcuts** for permission or registration conflicts. |
 | Screen access still says “needed” | Quit and reopen first. For an old development build, see the recovery steps below. |
 | Local server or model unavailable | Start oMLX, confirm the port, refresh models and select a vision model. |
-| Repeated text or unfinished conversion | Check the oMLX version; 0.6.4 has the bug described above. |
+| Output limit or repeated text | The model did not finish; your clipboard is unchanged. Try a tighter crop or another vision model. Use **History → Open** to retry a saved capture, or **Extract text on device** for offline plain text. |
+| Model could not load (HTTP 409) | Check the model’s error in oMLX. Refresh/reload it after resolving the cause, or select another vision model. |
 | An image is pasted instead of text | Change **Preferred format** from Pass through to Auto detect or a text format. |
 | The previous clipboard item is pasted | Wait for **Clip ✓**. Failure leaves the old clipboard intact. |
 | No ready banner or sound | Check Focus and screen sharing/recording. **Clip ✓** still means ready. |

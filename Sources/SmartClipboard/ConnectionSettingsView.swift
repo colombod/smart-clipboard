@@ -33,7 +33,11 @@ struct ConnectionSettingsView: View {
                     Button(L10n.text("Sign in with ChatGPT")) { signIn() }.disabled(working)
                     Link(L10n.text("Install / update Codex CLI ↗"), destination: URL(string: "https://developers.openai.com/codex/cli")!)
                 } else {
-                    keyControls
+                    if store.activeProvider == .omlx {
+                        DisclosureGroup(L10n.text("Server API key (optional)")) { keyControls }
+                    } else {
+                        keyControls
+                    }
                 }
             }
             Section(L10n.text("Image processing")) {
@@ -44,16 +48,19 @@ struct ConnectionSettingsView: View {
                         if modelsRevision == store.revision, !models.isEmpty {
                             Menu(L10n.text("Choose a listed model")) {
                                 ForEach(models) { model in
-                                    Button(model.imageInput == nil ? L10n.text("\(model.id) (image support unverified)") : model.id) {
+                                    Button(model.imageInput == true ? L10n.text("\(model.id) (vision)") : L10n.text("\(model.id) (capability not reported)")) {
                                         var profile = store.activeProfile
                                         profile.model = model.id
                                         store.update(profile)
+                                        // Choosing a model does not invalidate this server's list.
+                                        // Keep the picker available for comparing another candidate.
+                                        modelsRevision = store.revision
                                     }
                                 }
                             }
                         }
                     }
-                    Text(L10n.text("Models known to accept only text are hidden. You can enter a model manually; a model list alone does not confirm image support."))
+                    Text(L10n.text("Vision means the server reports image support. Capability not reported means the server did not specify it. Text-only models are hidden. Test image processing to check that your selected model actually works."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Text(L10n.text("Test image processing sends a small synthetic image with sample text through this connection. It does not use your captures. Provider charges or subscription usage may apply."))

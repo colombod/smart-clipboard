@@ -2,7 +2,6 @@
 "%1$@" = "%1$@";
 "%1$@  anywhere on your Mac" = "%1$@  ovunque sul Mac";
 "%1$@ (HTTP %2$@): %3$@" = "%1$@ (HTTP %2$@): %3$@";
-"%1$@ (image support unverified)" = "%1$@ (supporto immagini non verificato)";
 "%1$@ copied." = "Copiato: %1$@.";
 "%1$@ copied. Ready to paste." = "Copiato: %1$@. Pronto da incollare.";
 "%1$@ did not return an HTTP response." = "%1$@ non ha restituito una risposta HTTP.";
@@ -228,7 +227,6 @@
 "Model (optional)" = "Modello (facoltativo)";
 "Model list refreshed. Choose a model, then test image processing." = "Elenco modelli aggiornato. Scegli un modello, poi prova l’elaborazione delle immagini.";
 "Model refresh cancelled." = "Aggiornamento modelli annullato.";
-"Models known to accept only text are hidden. You can enter a model manually; a model list alone does not confirm image support." = "I modelli che accettano solo testo sono nascosti. Puoi inserire un modello manualmente; l’elenco da solo non conferma il supporto delle immagini.";
 "Move Smart Clipboard to Applications before enabling launch at login." = "Sposta Smart Clipboard in Applicazioni prima di abilitare l’avvio al login.";
 "Network requests are unavailable in the isolated accessibility audit." = "Le richieste di rete non sono disponibili nella verifica isolata dell’accessibilità.";
 "New API key" = "Nuova chiave API";
@@ -453,3 +451,17 @@
 "macOS shortcut" = "Abbreviazione macOS";
 "oMLX did not finish the conversion. Try a smaller capture or another image-capable local model." = "oMLX non ha completato la conversione. Prova un’acquisizione più piccola o un altro modello locale che supporti le immagini.";
 "oMLX returned a tool request or no usable conversion. The clipboard was not changed." = "oMLX ha restituito una richiesta di strumenti o nessuna conversione utilizzabile. Gli appunti non sono stati modificati.";
+
+"oMLX reached the output limit before finishing. Your clipboard was not changed. Try a smaller capture or choose another vision model in Settings → Connection." = "oMLX ha raggiunto il limite di output prima di terminare. Gli appunti non sono stati modificati. Prova una cattura più piccola o scegli un altro modello visivo in Impostazioni → Connessione.";
+
+"The model could not load or is busy. Check the model’s status in your server app, then retry or choose another vision model." = "Impossibile caricare il modello oppure il modello è occupato. Controlla il suo stato nell’app del server, poi riprova o scegli un altro modello visivo.";
+
+"The selected model does not accept images. Choose a vision model in Settings → Connection. Your clipboard was not changed." = "Il modello selezionato non accetta immagini. Scegli un modello visivo in Impostazioni → Connessione. Gli appunti non sono stati modificati.";
+
+"%1$@ (vision)" = "%1$@ (visivo)";
+
+"%1$@ (capability not reported)" = "%1$@ (capacità non dichiarata)";
+
+"Vision means the server reports image support. Capability not reported means the server did not specify it. Text-only models are hidden. Test image processing to check that your selected model actually works." = "Visivo indica che il server dichiara il supporto per le immagini. Capacità non dichiarata indica che il server non lo specifica. I modelli solo testo sono nascosti. Prova l’elaborazione delle immagini per verificare che il modello selezionato funzioni.";
+
+"Server API key (optional)" = "Chiave API del server (facoltativa)";
